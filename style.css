@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  --paper: #f5f0e9;
+  --ink: #302d29;
+  --muted: #8c8278;
+  --rose: #b97878;
+  --line: #e6ddd2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.9), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.page {
+  width: min(100% - 36px, 520px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 20px;
+}
+
+.topline, footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.intro {
+  flex: 1;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 0;
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.eyebrow {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: .2em;
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 12vw, 68px);
+  line-height: 1.05;
+  margin: 18px 0 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.envelope-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin-top: 52px;
+  padding: 10px 20px;
+  color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope {
+  width: 220px;
+  height: 145px;
+  display: block;
+  position: relative;
+  filter: drop-shadow(0 18px 18px rgba(75, 58, 45, .12));
+  transition: transform .3s ease;
+}
+
+.envelope-button:hover .envelope { transform: translateY(-7px) rotate(-1deg); }
+.envelope-back {
+  position: absolute; inset: 0;
+  background: #e7d8c9;
+  border-radius: 5px;
+}
+.letter-preview {
+  position: absolute;
+  z-index: 1;
+  width: 84%;
+  height: 115px;
+  left: 8%;
+  top: 8px;
+  background: #fffdf9;
+  color: var(--rose);
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  transition: transform .7s ease;
+}
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #ddc9b8;
+  clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+  border-radius: 0 0 5px 5px;
+  z-index: 2;
+}
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #eadbce;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform .65s ease;
+  z-index: 3;
+}
+.seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.tap-hint {
+  display: block;
+  margin-top: 25px;
+  font-size: 11px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.letter-screen {
+  display: none;
+  flex: 1;
+  min-height: 650px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 0;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.letter-card {
+  width: 100%;
+  margin: 18px 0 22px;
+  padding: 34px 25px 28px;
+  background: rgba(255, 253, 249, .82);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(70, 55, 42, .07);
+  position: relative;
+  animation: rise .75s ease both;
+}
+.letter-decoration {
+  color: var(--rose);
+  font-size: 23px;
+}
+h2 {
+  font-size: 32px;
+  margin: 12px 0 22px;
+}
+.letter-text {
+  color: #5e574f;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0;
+}
+.signature {
+  color: var(--rose);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-top: 25px;
+}
+.back-button {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+footer { justify-content: center; padding-top: 15px; }
+
+body.opened .intro { display: none; }
+body.opened .letter-screen { display: flex; }
+body.show-letter .letter-screen { opacity: 1; transform: translateY(0); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 380px) {
+  .letter-card { padding: 28px 17px; }
+  .letter-text { font-size: 13px; }
+  .envelope { transform: scale(.9); }
+}
